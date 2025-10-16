@@ -1,0 +1,93 @@
+# Environment variables and secrets
+.env
+.env.local
+.env.*.local
+*.env
+
+# Docker volumes and data - actual paths in project
+dify-swarm/volumes/
+dify-swarm/volumes/app/storage/
+dify-swarm/volumes/app/storage/privkeys/
+
+# Docker logs and temporary files
+docker-compose.override.yml
+docker-compose.override.yaml
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.settings/
+.classpath
+
+# Logs
+*.log
+logs/
+log/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.temp
+
+# Backup files
+*.bak
+*.backup
+*.old
+
+# Certificate and key files
+*.pem
+*.key
+*.crt
+*.csr
+
+# Node modules (if any)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Python cache (if any)
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Application specific
+storage/
+uploads/
+downloads/
+cache/
+
+# Docker Swarm secrets
+secrets/
+
+# Nginx logs
+nginx/logs/
+
+# Database dumps
+*.sql
+*.dump
+
+# Documentation files that shouldn't be in main repo
+README_question.md
+README.pdf

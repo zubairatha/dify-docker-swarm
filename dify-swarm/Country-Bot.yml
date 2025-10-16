@@ -1,0 +1,253 @@
+app:
+  description: ''
+  icon: 🌎
+  icon_background: '#FFEAD5'
+  mode: advanced-chat
+  name: Country-Bot
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/gemini:0.5.6@6937ac6c3f88d0ef5021881b00eab58e0722e1b3cc186087b023688679abd074
+    version: null
+kind: app
+version: 0.4.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        sourceType: start
+        targetType: llm
+      id: 1760312189773-llm
+      source: '1760312189773'
+      sourceHandle: source
+      target: llm
+      targetHandle: target
+      type: custom
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: llm-source-1760312203718-target
+      source: llm
+      sourceHandle: source
+      target: '1760312203718'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: answer
+      id: 1760312203718-source-answer-target
+      source: '1760312203718'
+      sourceHandle: source
+      target: answer
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: Start
+        type: start
+        variables: []
+      height: 52
+      id: '1760312189773'
+      position:
+        x: 80
+        y: 282
+      positionAbsolute:
+        x: 80
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - sys
+          - query
+        memory:
+          query_prompt_template: '{{#sys.query#}}
+
+
+            {{#sys.files#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: false
+            size: 10
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gemini-2.5-flash
+          provider: langgenius/gemini/google
+        prompt_template:
+        - id: 33677011-40f1-498f-b5d7-7ce19cb20501
+          role: system
+          text: 'The user will ask a question about a country. The question is {{#sys.query#}}
+
+            Tasks:
+
+            1. Identify the country mentioned.
+
+            2. Rephrase the question clearly.
+
+            3. Answer the question using general knowledge.
+
+            Respond in the following JSON format:
+
+            {
+
+            "country": "<country name>", "question": " «rephrased question>", "answer":
+            "‹direct answer to the question›"
+
+            }'
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              answer:
+                type: string
+              country:
+                type: string
+              question:
+                type: string
+            required:
+            - country
+            - question
+            - answer
+            type: object
+        structured_output_enabled: true
+        title: LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: llm
+      position:
+        x: 352.5362494289002
+        y: 282
+      positionAbsolute:
+        x: 352.5362494289002
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: 'A: {{#llm.structured_output.answer#}}
+
+          Fun Fact: {{#1760312203718.fun_fact#}}'
+        selected: false
+        title: Answer
+        type: answer
+        variables: []
+      height: 121
+      id: answer
+      position:
+        x: 890.3882963679098
+        y: 282
+      positionAbsolute:
+        x: 890.3882963679098
+        y: 282
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "def main(country: str) -> dict:\n    country_name = country.lower()\n\
+          \    fun_facts = {\"japan\": \"Japan has more than 5 million vending machines.\"\
+          ,\"france\": \"France is the most visited country in the world.\", \"italy\"\
+          : \"Italy has more UNESCO World Heritage sites than any other country.\"\
+          }\n    fun_fact = fun_facts.get(country_name,f\"No fun fact available for\
+          \ {country.title()}.\")\n    \n    return {\"fun_fact\": fun_fact}"
+        code_language: python3
+        outputs:
+          fun_fact:
+            children: null
+            type: string
+        selected: false
+        title: Code
+        type: code
+        variables:
+        - value_selector:
+          - llm
+          - structured_output
+          - country
+          value_type: object
+          variable: country
+      height: 52
+      id: '1760312203718'
+      position:
+        x: 620.6824495495063
+        y: 282
+      positionAbsolute:
+        x: 620.6824495495063
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: -9.036644029365107
+      y: 155.08173700760725
+      zoom: 0.6712468379601984
+  rag_pipeline_variables: []
