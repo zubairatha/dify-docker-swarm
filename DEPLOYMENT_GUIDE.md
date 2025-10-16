@@ -52,7 +52,7 @@ REDIS_PORT=6379
 REDIS_PASSWORD=difyai123456
 
 # Security
-SECRET_KEY=sk-9f73s3ljTXVcMT3Blb3ljTqtsKiGHXVcMT3BlbkFJLK7U
+SECRET_KEY=your_secret_key_here_generate_with_openssl_rand_base64_32
 
 # URLs (defaults for local development)
 CONSOLE_API_URL=http://localhost:5001
@@ -92,7 +92,7 @@ x-shared-env: &shared-api-worker-env
   DEBUG: ${DEBUG:-false}
   FLASK_DEBUG: ${FLASK_DEBUG:-false}
   ENABLE_REQUEST_LOGGING: ${ENABLE_REQUEST_LOGGING:-False}
-  SECRET_KEY: ${SECRET_KEY:-sk-9f73s3ljTXVcMT3Blb3ljTqtsKiGHXVcMT3BlbkFJLK7U}
+  SECRET_KEY: ${SECRET_KEY:-your_secret_key_here_generate_with_openssl_rand_base64_32}
   INIT_PASSWORD: ${INIT_PASSWORD:-}
   DEPLOY_ENV: ${DEPLOY_ENV:-PRODUCTION}
   CHECK_UPDATE_URL: ${CHECK_UPDATE_URL:-https://updates.dify.ai}

@@ -1,6 +1,33 @@
-## Dify on Docker Swarm: Deployment and Country-Bot App Guide
+## Dify on Docker Swarm: Complete Deployment Guide
 
-This README consolidates the authoritative deployment instructions and production-minded settings from `DEPLOYMENT_GUIDE.md` with application configuration and workflow steps from `README_question.md`. If there is any conflict, the guidance from `DEPLOYMENT_GUIDE.md` takes precedence. Screenshots referenced below are located under `images/`.
+A comprehensive tutorial for deploying Dify's self-hosted AI platform using Docker Swarm, featuring full LLM workflow capabilities and secure code execution.
+
+### 🎯 What This Project Provides
+
+- **Production-Ready Deployment**: Complete Docker Swarm setup with all Dify services
+- **LLM Integration**: Google Gemini model provider configuration
+- **Code Execution**: Secure Python/Node.js code execution in isolated sandbox
+- **Example Application**: Country-Bot workflow demonstrating LLM + code execution
+- **Security Features**: SSRF protection, secure credential management
+- **Monitoring & Troubleshooting**: Service health checks and log management
+
+### 🏗️ Architecture
+
+- **Docker Swarm**: Single-node orchestration with overlay networks
+- **Core Services**: API, Worker, Web UI, Plugin Daemon, Sandbox
+- **Storage**: PostgreSQL database, Redis cache, persistent volumes
+- **Security**: SSRF proxy, network isolation, secure credential handling
+- **Reverse Proxy**: Nginx configuration for service routing
+
+### 🚀 Key Features
+
+- ✅ Complete Swarm-compatible Docker Compose configuration
+- ✅ Environment variable management with `.env` files
+- ✅ Model provider integration (Google Gemini)
+- ✅ Multi-step workflow creation with LLM and code nodes
+- ✅ Application export/import functionality
+- ✅ Production-grade security and monitoring
+
 
 ### Prerequisites
 - Docker installed and running
@@ -65,7 +92,7 @@ REDIS_PORT=6379
 REDIS_PASSWORD=difyai123456
 
 # Security
-SECRET_KEY=sk-9f73s3ljTXVcMT3Blb3ljTqtsKiGHXVcMT3BlbkFJLK7U
+SECRET_KEY=your_secret_key_here_generate_with_openssl_rand_base64_32
 
 # (Optional) Model Provider - Gemini API Key used later in Studio settings
 GOOGLE_API_KEY=your_gemini_api_key_here
